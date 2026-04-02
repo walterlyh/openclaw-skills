@@ -1,0 +1,30 @@
+{
+  "name": "openclaw-migrate",
+  "version": "1.0.0",
+  "description": "OpenClaw 配置迁移工具 - 完整备份和恢复 OpenClaw 配置到不同环境",
+  "author": "CC",
+  "license": "MIT",
+  "tags": ["migration", "backup", "restore", "config", "utility"],
+  "category": "utility",
+  "minOpenClawVersion": "2026.3.0",
+  "scripts": [
+    {
+      "name": "export",
+      "file": "scripts/export.sh",
+      "description": "导出 OpenClaw 配置到备份文件"
+    },
+    {
+      "name": "import",
+      "file": "scripts/import.sh",
+      "description": "从备份文件恢复 OpenClaw 配置"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "scripts/export.sh",
+    "scripts/import.sh"
+  ],
+  "createdAt": "2026-04-02T09:33:00+08:00",
+  "updatedAt": "2026-04-02T09:33:00+08:00"
+}
