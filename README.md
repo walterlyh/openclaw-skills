@@ -19,7 +19,7 @@ bash ~/.openclaw/workspace/skills/openclaw-migrate/scripts/import.sh
 
 ### 导出脚本 (export.sh)
 
-**功能**: 完整备份 OpenClaw 配置
+**功能**: 完整备份 OpenClaw 配置，自动检测环境并复制到本地可访问位置
 
 **用法**:
 ```bash
@@ -33,6 +33,16 @@ bash scripts/export.sh /path/to/output/dir
 **输出**:
 - `~/openclaw-backup.tar.gz` - 备份压缩包
 - 终端显示备份大小和内容清单
+- 自动复制到本地可访问位置（根据环境）
+
+**环境检测与自动复制**:
+
+| 环境 | 检测方式 | 自动复制目标 |
+|------|----------|--------------|
+| **Termux (Android)** | `$TERMUX_VERSION` 或 `/data/data/com.termux` | `~/storage/downloads/` (Android 下载目录) |
+| **远程 SSH** | `$SSH_CONNECTION` 或 `$SSH_CLIENT` | 显示 scp 下载命令 |
+| **WSL** | `/proc/version` 包含 "microsoft" | `/mnt/c/Users/$USER/Downloads/` |
+| **本地 Linux/macOS** | 其他情况 | 无需复制，备份在原位 |
 
 **备份内容**:
 ```

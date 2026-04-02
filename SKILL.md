@@ -23,10 +23,15 @@
 ### 步骤 1: 在源机器导出
 
 ```bash
-# 运行导出脚本
+# 运行导出脚本（自动检测环境）
 bash ~/.openclaw/workspace/skills/openclaw-migrate/scripts/export.sh
 
 # 输出：~/openclaw-backup.tar.gz
+# 自动复制：
+# - Termux: → Android Download 目录
+# - SSH 远程: 显示 scp 下载命令
+# - WSL: → Windows Download 目录
+# - 本地: 无需复制
 ```
 
 ### 步骤 2: 传输到新机器
